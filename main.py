@@ -1,6 +1,7 @@
-import sys, heapq
+import sys, heapq, os
 def solve():
-    d=list(map(int,sys.stdin.buffer.read().split()))
+    i=os.listdir('/input')[0]
+    d=list(map(int,open('/input/'+i,'rb').read().split()))
     if not d: return
     it=iter(d); N=next(it); M=next(it); Q=next(it)
     adj=[[] for _ in range(N)]
@@ -24,5 +25,5 @@ def solve():
                 if nd<dist[v]: dist[v]=nd; heapq.heappush(pq,(nd,v))
         for qi,t in ql:
             ans[qi]=dist[t] if 0<=t<N and dist[t]!=INF else -1
-    sys.stdout.write('\n'.join(map(str,ans)))
+    open('/output/'+i[:-3]+'.out','w').write('\n'.join(map(str,ans))+'\n')
 if __name__=='__main__': solve()
